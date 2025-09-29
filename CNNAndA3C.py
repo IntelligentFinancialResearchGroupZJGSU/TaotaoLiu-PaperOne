@@ -239,12 +239,12 @@ class WorkerAgent(Thread):
                     action_batch = []
                     reward_batch = []
                 state = next_state[0]
-            filename = 'D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/DLCDRL A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management/results/LossTotal.csv'
+            filename = 'D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/PaperOne/results/LossTotal.csv'
             with open(filename, 'a') as csvfile:
                     csvwriter = csv.writer(csvfile)
                     row = [np.float32(loss_total)]
                     csvwriter.writerow(row)
-            filename = 'D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/DLCDRL A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management/results/EndReward.csv'
+            filename = 'D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/PaperOne/results/EndReward.csv'
             with open(filename, 'a') as csvfile:
                     csvwriter = csv.writer(csvfile)
                     row = [np.float32(end_reward)]
@@ -259,8 +259,8 @@ class WorkerAgent(Thread):
 
 
 if __name__ == "__main__":
-    train_df = pd.read_csv("D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/DLCDRL A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management/datasets/TrainData.csv")
-    test_df = pd.read_csv("D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/DLCDRL A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management/datasets/TestData.csv")
+    train_df = pd.read_csv("D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/PaperOne/datasets/TrainData.csv")
+    test_df = pd.read_csv("D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/PaperOne/datasets/TestData.csv")
 
     tech_indicator_list = ['f1', 'f2', 'f3', 'f4']
     # 股票种类数。
@@ -294,8 +294,8 @@ if __name__ == "__main__":
                                                                test_data=train_df,
                                                                test_env=env_trade,
                                                                test_obs=obs_trade)
-    a3c_train_weights.to_csv("D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/DLCDRL A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management/results/TrainWeights.csv",index=False)
-    a3c_train_daily_return.to_csv('D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/DLCDRL A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management/results/TrainDailyReturn.csv',index=False) 
+    a3c_train_weights.to_csv("D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/PaperOne/results/TrainWeights.csv",index=False)
+    a3c_train_daily_return.to_csv('D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/PaperOne/results/TrainDailyReturn.csv',index=False) 
 
     print("--------------------------Test------------------------------")    
     e_trade_gym_test = StockPortfolioEnv(df = test_df, **env_kwargs)
@@ -304,5 +304,5 @@ if __name__ == "__main__":
                                                              test_data=test_df,
                                                              test_env=env_trade,
                                                              test_obs=obs_trade)
-    a3c_test_weights.to_csv('D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/DLCDRL A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management/results/TestWeights.csv',index=False)
-    a3c_test_daily_return.to_csv('D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/DLCDRL A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management/results/TestDailyReturn.csv',index=False)
+    a3c_test_weights.to_csv('D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/PaperOne/results/TestWeights.csv',index=False)
+    a3c_test_daily_return.to_csv('D:/AAA ZJGSU/Experiment/AAAAA-Experiment/A-Experiment-1/PaperOne/results/TestDailyReturn.csv',index=False)
