@@ -1,4 +1,4 @@
-# Deep Reinforcement Learning for Portfolio Optimization
+# DLCDRL: A Dynamic LightGBM and Convolutional Deep Reinforcement Learning for Adaptive Portfolio Management
 
 #### Authors: Taotao Liu (24020100066@pop.zjgsu.edu.cn)  
 #### [Project Website](https://github.com/username/portfolio-drl)  
